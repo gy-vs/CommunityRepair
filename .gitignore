@@ -1,0 +1,57 @@
+# IDE
+.idea/
+.vscode/
+*.iml
+.kiro/
+.cursor/
+
+# Backend
+backend/target/
+backend/*.log
+backend/logs/
+backend/uploads/
+
+# Frontend User
+frontend-user/node_modules/
+frontend-user/dist/
+frontend-user/.env.local
+frontend-user/.env.*.local
+frontend-user/*.log
+
+# Frontend Admin
+frontend-admin/node_modules/
+frontend-admin/dist/
+frontend-admin/.env.local
+frontend-admin/.env.*.local
+frontend-admin/*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+*.tar
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Test
+coverage/
+.nyc_output/
+
+# Temp
+*.tmp
+*.temp
+*.swp
+*~
+
+# Package lock (optional)
+# package-lock.json

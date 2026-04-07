@@ -1,0 +1,361 @@
+// 用户端主题样式 - 浅蓝色清新风格
+:root {
+  // 主色调 - 浅蓝色系
+  --color-primary: #3B82F6;
+  --color-primary-light: #60A5FA;
+  --color-primary-dark: #2563EB;
+  
+  // 醒目色（用于提交、确认等重要按钮）
+  --color-accent: #22C55E;
+  
+  // 背景色 - 浅灰色系
+  --color-bg-main: #F8FAFC;
+  --color-bg-card: #FFFFFF;
+  --color-bg-hover: #F1F5F9;
+  
+  // 功能色
+  --color-success: #22C55E;
+  --color-warning: #F59E0B;
+  --color-danger: #EF4444;
+  --color-info: #64748B;
+  
+  // 文本色
+  --color-text-primary: #1E293B;
+  --color-text-secondary: #64748B;
+  --color-text-placeholder: #94A3B8;
+  
+  // 边框色
+  --color-border: #E2E8F0;
+  --color-border-light: #F1F5F9;
+  
+  // 间距
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  
+  // 圆角
+  --border-radius-sm: 8px;
+  --border-radius-md: 12px;
+  --border-radius-lg: 16px;
+  
+  // 阴影
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+// 全局样式
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  font-size: 14px;
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-main);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+  padding: 0;
+}
+
+// 页面容器
+.page-container {
+  min-height: 100vh;
+  padding: var(--spacing-lg);
+  background: var(--color-bg-main);
+}
+
+// 卡片
+.card {
+  background: var(--color-bg-card);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-md);
+}
+
+// 状态标签
+.status-tag {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  
+  &.pending {
+    background: #FEF3C7;
+    color: #D97706;
+  }
+  &.assigned {
+    background: #DBEAFE;
+    color: #2563EB;
+  }
+  &.in-progress {
+    background: #D1FAE5;
+    color: #059669;
+  }
+  &.completed {
+    background: #F3F4F6;
+    color: #6B7280;
+  }
+}
+
+// Element Plus 组件覆盖
+.el-button {
+  font-weight: 500;
+  border-radius: var(--border-radius-sm);
+}
+
+// Radio Button 样式覆盖
+.el-radio-button__inner {
+  border-color: var(--el-border-color) !important;
+}
+
+.el-radio-button__original-radio:checked + .el-radio-button__inner {
+  background-color: var(--el-color-primary) !important;
+  border-color: var(--el-color-primary) !important;
+  box-shadow: -1px 0 0 0 var(--el-color-primary) !important;
+  color: #fff !important;
+}
+
+.el-radio-button:focus-within .el-radio-button__inner {
+  box-shadow: none !important;
+}
+
+.el-radio-button__inner:hover {
+  color: var(--el-color-primary) !important;
+}
+
+// Radio 样式覆盖
+.el-radio__input.is-checked .el-radio__inner {
+  border-color: var(--el-color-primary) !important;
+  background: var(--el-color-primary) !important;
+}
+
+.el-radio__input.is-checked + .el-radio__label {
+  color: var(--el-color-primary) !important;
+}
+
+// Checkbox 样式覆盖
+.el-checkbox__input.is-checked .el-checkbox__inner {
+  background-color: var(--el-color-primary) !important;
+  border-color: var(--el-color-primary) !important;
+}
+
+.el-checkbox__input.is-checked + .el-checkbox__label {
+  color: var(--el-color-primary) !important;
+}
+
+// Switch 样式覆盖
+.el-switch.is-checked .el-switch__core {
+  background-color: var(--el-color-primary) !important;
+  border-color: var(--el-color-primary) !important;
+}
+
+// Pagination 样式覆盖
+.el-pagination.is-background .el-pager li:not(.is-disabled).is-active {
+  background-color: var(--el-color-primary) !important;
+}
+
+// Tabs 样式覆盖
+.el-tabs__item.is-active {
+  color: var(--el-color-primary) !important;
+}
+
+.el-tabs__active-bar {
+  background-color: var(--el-color-primary) !important;
+}
+
+.el-card {
+  border-radius: var(--border-radius-md);
+  border: none;
+  box-shadow: var(--shadow-sm);
+}
+
+.el-dialog {
+  border-radius: var(--border-radius-lg);
+  
+  .el-dialog__header {
+    border-bottom: 1px solid var(--color-border-light);
+    padding: var(--spacing-md) var(--spacing-lg);
+  }
+}
+
+.el-form-item__label {
+  font-weight: 500;
+}
+
+.el-input__wrapper,
+.el-select__wrapper,
+.el-textarea__inner {
+  border-radius: var(--border-radius-sm);
+}
+
+// 导航栏
+.navbar {
+  background: var(--color-bg-card);
+  box-shadow: var(--shadow-sm);
+  padding: 0 var(--spacing-lg);
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  
+  .logo {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--color-primary);
+  }
+}
+
+// 底部导航（移动端）
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--color-bg-card);
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: space-around;
+  padding: var(--spacing-sm) 0;
+  z-index: 100;
+  
+  .nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: var(--spacing-xs);
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    font-size: 12px;
+    
+    .el-icon {
+      font-size: 24px;
+      margin-bottom: 4px;
+    }
+    
+    &.active {
+      color: var(--color-primary);
+    }
+  }
+}
+
+// 登录/注册页面
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #2563EB 0%, #3B82F6 50%, #60A5FA 100%);
+  padding: var(--spacing-lg);
+  
+  .auth-card {
+    width: 100%;
+    max-width: 400px;
+    padding: 40px;
+    background: var(--color-bg-card);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-lg);
+    
+    .auth-title {
+      text-align: center;
+      margin-bottom: 32px;
+      
+      h1 {
+        font-size: 24px;
+        font-weight: 600;
+        color: var(--color-text-primary);
+        margin: 0 0 8px 0;
+      }
+      
+      p {
+        color: var(--color-text-secondary);
+        margin: 0;
+      }
+    }
+  }
+}
+
+// 响应式
+@media (max-width: 768px) {
+  .page-container {
+    padding: var(--spacing-md);
+    padding-bottom: 80px;
+  }
+  
+  .card {
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius-sm);
+  }
+}
+
+// Message 消息提示样式覆盖
+.el-message--success {
+  background-color: var(--el-color-success) !important;
+  border-color: var(--el-color-success) !important;
+  
+  .el-message__content {
+    color: #fff !important;
+  }
+  
+  .el-message__icon {
+    color: #fff !important;
+  }
+  
+  .el-message__closeBtn {
+    color: rgba(255, 255, 255, 0.8) !important;
+    
+    &:hover {
+      color: #fff !important;
+    }
+  }
+}
+
+.el-message--warning {
+  background-color: var(--el-color-warning) !important;
+  border-color: var(--el-color-warning) !important;
+  
+  .el-message__content,
+  .el-message__icon {
+    color: #fff !important;
+  }
+  
+  .el-message__closeBtn {
+    color: rgba(255, 255, 255, 0.8) !important;
+  }
+}
+
+.el-message--error {
+  background-color: var(--el-color-danger) !important;
+  border-color: var(--el-color-danger) !important;
+  
+  .el-message__content,
+  .el-message__icon {
+    color: #fff !important;
+  }
+  
+  .el-message__closeBtn {
+    color: rgba(255, 255, 255, 0.8) !important;
+  }
+}
+
+.el-message--info {
+  background-color: var(--el-color-info) !important;
+  border-color: var(--el-color-info) !important;
+  
+  .el-message__content,
+  .el-message__icon {
+    color: #fff !important;
+  }
+  
+  .el-message__closeBtn {
+    color: rgba(255, 255, 255, 0.8) !important;
+  }
+}

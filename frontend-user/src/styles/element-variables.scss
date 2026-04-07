@@ -1,0 +1,75 @@
+// Element Plus 主题色覆盖 - 用户端
+// 使用浅蓝色系，清新简约
+
+// 自定义主色调 - 浅蓝色系
+$--color-primary: #3B82F6;
+$--color-primary-light-3: #60A5FA;
+$--color-primary-light-5: #93C5FD;
+$--color-primary-light-7: #BFDBFE;
+$--color-primary-light-9: #DBEAFE;
+$--color-primary-dark-2: #2563EB;
+
+// 覆盖 Element Plus CSS 变量
+:root {
+  // 主色调 - 浅蓝色
+  --el-color-primary: #{$--color-primary};
+  --el-color-primary-light-3: #{$--color-primary-light-3};
+  --el-color-primary-light-5: #{$--color-primary-light-5};
+  --el-color-primary-light-7: #{$--color-primary-light-7};
+  --el-color-primary-light-9: #{$--color-primary-light-9};
+  --el-color-primary-dark-2: #{$--color-primary-dark-2};
+
+  // 成功色 - 绿色（醒目，用于提交、确认按钮）
+  --el-color-success: #22C55E;
+  --el-color-success-light-3: #4ADE80;
+  --el-color-success-light-5: #86EFAC;
+  --el-color-success-light-7: #BBF7D0;
+  --el-color-success-light-9: #DCFCE7;
+  --el-color-success-dark-2: #16A34A;
+
+  // 警告色 - 琥珀色
+  --el-color-warning: #F59E0B;
+  --el-color-warning-light-3: #FBBF24;
+  --el-color-warning-light-5: #FCD34D;
+  --el-color-warning-light-7: #FDE68A;
+  --el-color-warning-light-9: #FEF3C7;
+  --el-color-warning-dark-2: #D97706;
+
+  // 危险色 - 红色
+  --el-color-danger: #EF4444;
+  --el-color-danger-light-3: #F87171;
+  --el-color-danger-light-5: #FCA5A5;
+  --el-color-danger-light-7: #FECACA;
+  --el-color-danger-light-9: #FEE2E2;
+  --el-color-danger-dark-2: #DC2626;
+
+  // 信息色 - 灰色
+  --el-color-info: #6B7280;
+  --el-color-info-light-3: #9CA3AF;
+  --el-color-info-light-5: #D1D5DB;
+  --el-color-info-light-7: #E5E7EB;
+  --el-color-info-light-9: #F3F4F6;
+  --el-color-info-dark-2: #4B5563;
+
+  // 背景色 - 浅灰色系
+  --el-bg-color: #F8FAFC;
+  --el-bg-color-page: #F1F5F9;
+  --el-fill-color-light: #F1F5F9;
+  --el-fill-color-lighter: #F8FAFC;
+
+  // 边框色
+  --el-border-color: #E2E8F0;
+  --el-border-color-light: #F1F5F9;
+  --el-border-color-lighter: #F8FAFC;
+
+  // 文字色
+  --el-text-color-primary: #1E293B;
+  --el-text-color-regular: #334155;
+  --el-text-color-secondary: #64748B;
+  --el-text-color-placeholder: #94A3B8;
+
+  // 圆角
+  --el-border-radius-base: 12px;
+  --el-border-radius-small: 8px;
+  --el-border-radius-round: 24px;
+}
