@@ -101,12 +101,12 @@ public class EvaluationServiceImpl implements EvaluationService {
             result.add(vo);
         }
 
-        // 按平均分排列
+        // 按平均分排列 - 高评分在前
         result.sort((a, b) -> {
             if (a.getAverageRating() == null && b.getAverageRating() == null) return 0;
             if (a.getAverageRating() == null) return 1;
             if (b.getAverageRating() == null) return -1;
-            return Double.compare(a.getAverageRating(), b.getAverageRating());
+            return Double.compare(b.getAverageRating(), a.getAverageRating());
         });
 
         return result;
@@ -166,7 +166,7 @@ public class EvaluationServiceImpl implements EvaluationService {
             LocalDateTime startTime, LocalDateTime endTime) {
         
         LambdaQueryWrapper<Evaluation> wrapper = new LambdaQueryWrapper<Evaluation>()
-                .eq(Evaluation::getResidentId, technicianId)
+                .eq(Evaluation::getTechnicianId, technicianId)
                 .ge(startTime != null, Evaluation::getCreatedAt, startTime)
                 .le(endTime != null, Evaluation::getCreatedAt, endTime);
 

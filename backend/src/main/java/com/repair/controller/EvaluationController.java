@@ -2,6 +2,8 @@ package com.repair.controller;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.repair.dto.EvaluationDTO;
+import com.repair.exception.BusinessException;
+import com.repair.security.SecurityUtils;
 import com.repair.service.EvaluationService;
 import com.repair.vo.EvaluationStatisticsVO;
 import com.repair.vo.EvaluationVO;
@@ -75,13 +77,21 @@ public class EvaluationController {
     }
 
     /**
-     * 获取维修人员的评价列表
+     * 获取维修人员的评价列表 - 仅管理员和维修工本人可查看
      */
     @GetMapping("/technician/{id}")
     public Result<IPage<EvaluationVO>> getTechnicianEvaluations(
             @PathVariable Long id,
             @RequestParam(defaultValue = "1") int current,
             @RequestParam(defaultValue = "10") int size) {
+        // 数据权限校验：仅管理员和维修工本人可查看
+        Long currentUserId = SecurityUtils.getCurrentUserId();
+        boolean isAdmin = SecurityUtils.isAdmin();
+        
+        if (!isAdmin && !currentUserId.equals(id)) {
+            throw new BusinessException(BusinessException.PARAM_ERROR, "无权查看该维修人员的评价信息");
+        }
+        
         return Result.success(evaluationService.getTechnicianEvaluations(id, current, size));
     }
 }
