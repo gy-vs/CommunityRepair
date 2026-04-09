@@ -215,7 +215,7 @@ public class WorkOrderServiceImpl implements WorkOrderService {
         }
 
         Long adminId = SecurityUtils.getCurrentUserId();
-
+        OrderStatus fromStatus = order.getStatus();
         // 更新工单
         order.setTechnicianId(dto.getTechnicianId());
         order.setAdminId(adminId);
@@ -226,7 +226,7 @@ public class WorkOrderServiceImpl implements WorkOrderService {
         workOrderMapper.updateById(order);
 
         // 记录状态日志
-        saveOrderLog(orderId, OrderStatus.PENDING, OrderStatus.ASSIGNED, adminId, 
+        saveOrderLog(orderId, fromStatus, OrderStatus.ASSIGNED, adminId, 
                 "派单给: " + technician.getRealName());
 
         log.info("工单派单成功: orderNo={}, technicianId={}", order.getOrderNo(), dto.getTechnicianId());
@@ -252,6 +252,12 @@ public class WorkOrderServiceImpl implements WorkOrderService {
             if (order == null) {
                 throw new BusinessException(BusinessException.ORDER_NOT_FOUND, 
                         "工单不存在: " + orderId);
+            }
+
+            // 验证状态转换
+            if (!order.getStatus().canTransitionTo(OrderStatus.ASSIGNED)) {
+                throw new BusinessException(BusinessException.INVALID_STATUS_TRANSITION, 
+                        "工单 " + order.getOrderNo() + " 当前状态不允许派单");
             }
 
             OrderStatus fromStatus = order.getStatus();

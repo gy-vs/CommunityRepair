@@ -39,7 +39,7 @@ public enum OrderStatus {
         return switch (this) {
             case PENDING -> target == ASSIGNED;
             case ASSIGNED -> target == IN_PROGRESS || target == PENDING;
-            case IN_PROGRESS -> target == COMPLETED || target == ASSIGNED;
+            case IN_PROGRESS -> target == COMPLETED;
             case COMPLETED -> false;
         };
     }
