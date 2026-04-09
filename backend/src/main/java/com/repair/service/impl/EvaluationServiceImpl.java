@@ -101,12 +101,12 @@ public class EvaluationServiceImpl implements EvaluationService {
             result.add(vo);
         }
 
-        // 按平均分排列
+        // 按平均分降序排列 - 高评分在前
         result.sort((a, b) -> {
             if (a.getAverageRating() == null && b.getAverageRating() == null) return 0;
             if (a.getAverageRating() == null) return 1;
             if (b.getAverageRating() == null) return -1;
-            return Double.compare(a.getAverageRating(), b.getAverageRating());
+            return Double.compare(b.getAverageRating(), a.getAverageRating());
         });
 
         return result;
@@ -114,6 +114,12 @@ public class EvaluationServiceImpl implements EvaluationService {
 
     @Override
     public IPage<EvaluationVO> getTechnicianEvaluations(Long technicianId, int page, int size) {
+        // 数据权限校验：仅管理员和维修工本人可查看
+        Long currentUserId = SecurityUtils.getCurrentUserId();
+        if (!SecurityUtils.isAdmin() && !currentUserId.equals(technicianId)) {
+            throw new BusinessException(BusinessException.PERMISSION_DENIED, "无权查看此维修工的评价数据");
+        }
+
         LambdaQueryWrapper<Evaluation> wrapper = new LambdaQueryWrapper<Evaluation>()
                 .eq(Evaluation::getTechnicianId, technicianId)
                 .orderByDesc(Evaluation::getCreatedAt);
@@ -166,7 +172,7 @@ public class EvaluationServiceImpl implements EvaluationService {
             LocalDateTime startTime, LocalDateTime endTime) {
         
         LambdaQueryWrapper<Evaluation> wrapper = new LambdaQueryWrapper<Evaluation>()
-                .eq(Evaluation::getResidentId, technicianId)
+                .eq(Evaluation::getTechnicianId, technicianId)
                 .ge(startTime != null, Evaluation::getCreatedAt, startTime)
                 .le(endTime != null, Evaluation::getCreatedAt, endTime);
 
