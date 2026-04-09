@@ -215,6 +215,7 @@ public class WorkOrderServiceImpl implements WorkOrderService {
         }
 
         Long adminId = SecurityUtils.getCurrentUserId();
+        OrderStatus fromStatus = order.getStatus();
 
         // 更新工单
         order.setTechnicianId(dto.getTechnicianId());
@@ -226,7 +227,7 @@ public class WorkOrderServiceImpl implements WorkOrderService {
         workOrderMapper.updateById(order);
 
         // 记录状态日志
-        saveOrderLog(orderId, OrderStatus.PENDING, OrderStatus.ASSIGNED, adminId, 
+        saveOrderLog(orderId, fromStatus, OrderStatus.ASSIGNED, adminId,
                 "派单给: " + technician.getRealName());
 
         log.info("工单派单成功: orderNo={}, technicianId={}", order.getOrderNo(), dto.getTechnicianId());
