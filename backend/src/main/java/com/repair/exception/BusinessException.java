@@ -37,7 +37,8 @@ public class BusinessException extends RuntimeException {
 
     // 通用错误码
     public static final int PARAM_ERROR = 5001;
-    public static final int OPERATION_FAILED = 5002;
+    public static final int PERMISSION_DENIED = 5002;
+    public static final int OPERATION_FAILED = 5003;
 
     public BusinessException(int code, String message) {
         super(message);
